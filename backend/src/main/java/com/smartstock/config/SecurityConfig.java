@@ -38,7 +38,11 @@ public class SecurityConfig {
 
                 configuration.setAllowedOrigins(List.of(
                                 "https://smartstock-ai-frontend.vercel.app",
-                                "https://smartstock-ai-divya-b352.vercel.app"));
+                                "https://smartstock-ai-divya-b352.vercel.app",
+                                "http://localhost:5173",
+                                "http://127.0.0.1:5173",
+                                "http://localhost:4173",
+                                "http://localhost:3000"));
                 configuration.setAllowedMethods(List.of(
                                 "GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
 

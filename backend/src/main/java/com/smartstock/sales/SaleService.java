@@ -26,7 +26,7 @@ public class SaleService {
 
     @Transactional(readOnly = true)
     public List<SaleResponse> getAllSales() {
-        return saleRepository.findAll().stream()
+        return saleRepository.findAllWithDetails().stream()
                 .map(SaleResponse::fromEntity)
                 .toList();
     }

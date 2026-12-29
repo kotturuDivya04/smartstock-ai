@@ -10,6 +10,9 @@ import java.util.List;
 
 @Repository
 public interface SaleRepository extends JpaRepository<Sale, Long> {
+    @Query("SELECT DISTINCT s FROM Sale s LEFT JOIN FETCH s.product LEFT JOIN FETCH s.items i LEFT JOIN FETCH i.product")
+    List<Sale> findAllWithDetails();
+
     List<Sale> findByProductId(Long productId);
 
     List<Sale> findBySaleDateBetween(LocalDateTime startDate, LocalDateTime endDate);
